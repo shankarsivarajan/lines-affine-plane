@@ -1,0 +1,37 @@
+== types of eight lines, from integer coordinates (Proposition 4.1)
+$ python src/check_realizations.py data/n8 6
+    realizations verified from coordinates: 4132604 types; failed: 0
+    types without realization: 2336; equal to the members of the 274 + 1 families: True; also realized: 0
+    total: 4134940 types
+    -> OK
+== final polynomials for the 274 families that are not stretchable (Proposition 4.1)
+$ python src/bfp.py check data/n8
+    certificates verified exactly: 274 families (2331 classes); failed: 0
+    -> OK
+== the family that needs sqrt(5) (Lemma 4.2)
+$ python src/sqrt5_family.py data/n8
+    a = +0.618034: 12 vanishing brackets, invariant +1, family = stored sqrt(5) family
+    a = -1.618034: 12 vanishing brackets, invariant -1, family = stored sqrt(5) family
+    sqrt(5) family: OK
+    -> OK
+== anchor lemma for at most seven lines (Proposition A.3(a))
+$ python src/connect.py small
+    n=3: 4 classes, 4 reduced directly, 0 via another line at infinity, 0 open  [0s]
+    n=4: 9 classes, 9 reduced directly, 0 via another line at infinity, 0 open  [0s]
+    n=5: 47 classes, 47 reduced directly, 0 via another line at infinity, 0 open  [0s]
+    n=6: 791 classes, 791 reduced directly, 0 via another line at infinity, 0 open  [0s]
+    n=7: 37830 classes, 37792 reduced directly, 38 via another line at infinity, 0 open  [9s]
+    -> OK
+== connectivity certificates (Propositions A.15 and A.16)
+$ python src/certcheck.py data/n8 6
+      8000 / 12832: 8000 verified, 0 failed
+      10000 / 12832: 10000 verified, 0 failed
+      12000 / 12832: 12000 verified, 0 failed
+    12832 certificates verified (43526 steps: {'convex': 4640, 'empty': 182, 'glue': 2972, 'known': 15684, 'walls': 12404, 'zero': 7644}), 0 failed
+    without a certificate: 0
+    -> OK
+5 of 5 checks passed
+
+real	8m17.081s
+user	47m11.229s
+sys	0m6.050s
